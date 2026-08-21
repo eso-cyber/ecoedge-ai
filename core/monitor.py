@@ -58,7 +58,11 @@ class SystemMonitor:
                 continue
         return cpu_usage, ram_usage
 
-    def apply_core_pinning(self, core_list: List[int]) -> Tuple[bool, str]:
+    # CORREZIONE QUI: Aggiunto =None e impostata una lista di default all'interno
+    def apply_core_pinning(self, core_list: List[int] = None) -> Tuple[bool, str]:
+        if core_list is None:
+            core_list = [0, 1, 2, 3] # Default per E-cores su Core Ultra 7
+            
         pids = self.get_ollama_pids()
         if not pids:
             return False, "Processo Ollama IPEX/NPU non rilevato nel sistema."
